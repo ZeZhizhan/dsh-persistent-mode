@@ -1,0 +1,56 @@
+{
+  "name": "dsh-persistent-mode",
+  "version": "0.1.0",
+  "description": "持续推理 · 一键开启，由模型判断何时继续或结束",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check && node --check client.js && node --check src/ui.js && npm test",
+    "test": "node --test tests/host.test.mjs tests/package.test.mjs",
+    "prepack": "npm run check"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ]
+    }
+  },
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "persistent-mode",
+    "agent"
+  ],
+  "files": [
+    "index.js",
+    "client.js",
+    "src/host.js",
+    "src/policy.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "docs/images/composer.png",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md",
+    "README.en.md"
+  ]
+}
