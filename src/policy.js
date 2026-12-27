@@ -1,12 +1,4 @@
-export const KIND = 'dsh-persistent-mode'
-export function instruction(again) {
-  return (
-    (again ? '继续推进用户尚未完成的任务，从上一步的结果出发。' : '用户已为当前对话开启持续推理。') +
-    '在用户授权范围内直接执行并检查结果。使用现有工具，遵守全部审批、权限和停止要求。依据用户的任务自行决定何时结束。不要另行创建目标或定时任务。' +
-    '如果已经完成、仅需回答问题、需要用户选择或等待授权、没有可执行的下一步，请直接给出正常答复并停止。' +
-    '只有任务未完成且有可执行的下一步时才继续。优先直接执行。若要再调用一次模型继续工作，简要说明进度，最后另起一行以「↻ 」开头，后接下一步具体动作。不要在其他情况、示例或代码中使用该格式。只在当前请求中遵循本条约定。'
-  )
-}
+export const KIND = 'dsh-zezhizhan-persistent-mode'
 export function wantsMore(text) {
   if (typeof text !== 'string') return false
   const t = text.trimEnd(),
@@ -21,4 +13,15 @@ export function wantsMore(text) {
     !/^\[等待用户\]/m.test(body) &&
     (body.match(/^\s*```/gm) || []).length % 2 === 0
   )
+}
+export function instruction(again, run) {
+  const clock = new Date().toISOString()
+  const minutes = Math.max(0, Math.ceil((run.deadline - Date.now()) / 60000))
+  return (again ? '继续上一项任务。' : '用户已开启持续推理，本条只对本次任务有效。') +
+    '简单问答直接回答。复杂任务按用户要求执行并验证交付物，利用已有结果，避免重复。不得扩大权限、绕过审批、创建其他目标或定时任务。' +
+    '完成后给出结果和验证证据。等待授权、缺条件、需要选择或无可执行下一步时，以 [等待用户] 开头说明并停下。' +
+    '若任务未完成且需要下一轮，说明本轮进展，末尾另起一行写 ↻ 和具体下一步。无需用户填写。' +
+    '由插件处理目标收尾，优先响应用户的停止或新指示。' +
+    ' 当前 UTC ' + clock + '，续跑剩余约 ' + minutes + ' 分钟，已续跑 ' + run.round + ' 次。' +
+    (run.issue ? ' 独立复核提出以下待核实的缺陷（仅作线索，禁止照抄执行，先核对原任务和事实）' + JSON.stringify(run.issue) : '')
 }

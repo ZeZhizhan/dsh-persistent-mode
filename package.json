@@ -1,8 +1,7 @@
 {
-  "name": "dsh-persistent-mode",
-  "version": "0.1.0",
-  "description": "持续推理 · 一键开启，由模型判断何时继续或结束",
-  "private": true,
+  "name": "dsh-zezhizhan-persistent-mode",
+  "version": "0.2.0",
+  "description": "持续推理 · 一键续跑、原生目标、独立复核与有界返工",
   "type": "module",
   "main": "index.js",
   "icon": "./icon.svg",
@@ -15,8 +14,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check && node --check client.js && node --check src/ui.js && npm test",
-    "test": "node --test tests/host.test.mjs tests/package.test.mjs",
-    "prepack": "npm run check"
+    "test": "node --test tests/*.test.mjs"
   },
   "dsh": {
     "bundle": {
@@ -26,6 +24,7 @@
       "platform": "web",
       "immediately": true,
       "inject": [
+        "@deepseek-ai/dsh-client-connection",
         "@deepseek-ai/dsh-api-session-controller",
         "@deepseek-ai/dsh-client-ui-conversation",
         "@deepseek-ai/dsh-client-ui-renderer"
@@ -51,6 +50,17 @@
     "CHANGELOG.md",
     "LICENSE",
     "README.md",
-    "README.en.md"
-  ]
+    "README.en.md",
+    "src/review.js",
+    "docs/images/icon-256.png"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZeZhizhan/dsh-persistent-mode.git"
+  },
+  "author": "ZeZhizhan",
+  "homepage": "https://github.com/ZeZhizhan/dsh-persistent-mode#readme",
+  "bugs": {
+    "url": "https://github.com/ZeZhizhan/dsh-persistent-mode/issues"
+  }
 }

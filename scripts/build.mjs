@@ -9,6 +9,7 @@ if (source.match(pattern)?.length !== 1) throw new Error('Expected one default e
 const output = [
   '// Generated from src/ui.js by npm run build. Commit this file for direct installation.',
   `window.__ModuleLoader__.load({id:${JSON.stringify(name)},factory(require){`,
+  read('src/prices.js').replace(/^export /gm, ''),
   source.replace(pattern, 'return ').trimEnd(),
   '}})',
   '',

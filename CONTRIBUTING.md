@@ -4,6 +4,8 @@
 
 ## 本地开发
 
+0.2.0 起同步维护 src/review.js（独立复核）和 src/prices.js（计费插件价表快照）。使用包含对应 DSH 依赖的项目目录运行 node scripts/check-dsh.mjs <目录>，仅进行离线接口联测。
+
 使用 Node.js 24 或 26 和 npm。若还要运行 Harness，请同时满足所安装 Harness 版本的 Node.js 要求。
 
 ```sh
