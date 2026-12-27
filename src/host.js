@@ -2,7 +2,7 @@ import { randomUUID, createHash } from 'node:crypto'
 import { KIND, instruction, wantsMore } from './policy.js'
 import { limits, waiting, plain, assess, record } from './review.js'
 export const inject = ['agents', 'connection', 'goals', 'llm']
-const channel = '/dsh-zezhizhan-persistent-mode'
+const channel = '/dsh-persistent-mode'
 const note = (again, run) => ({
   id: randomUUID(),
   role: 'user',

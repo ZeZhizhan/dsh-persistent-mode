@@ -1,5 +1,5 @@
 {
-  "name": "dsh-zezhizhan-persistent-mode",
+  "name": "dsh-persistent-mode",
   "version": "0.2.0",
   "description": "持续推理 · 一键续跑、原生目标、独立复核与有界返工",
   "type": "module",
@@ -62,5 +62,6 @@
   "homepage": "https://github.com/ZeZhizhan/dsh-persistent-mode#readme",
   "bugs": {
     "url": "https://github.com/ZeZhizhan/dsh-persistent-mode/issues"
-  }
+  },
+  "private": true
 }

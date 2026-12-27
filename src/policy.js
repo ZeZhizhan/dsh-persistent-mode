@@ -1,4 +1,4 @@
-export const KIND = 'dsh-zezhizhan-persistent-mode'
+export const KIND = 'dsh-persistent-mode'
 export function wantsMore(text) {
   if (typeof text !== 'string') return false
   const t = text.trimEnd(),

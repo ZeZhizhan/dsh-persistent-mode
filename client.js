@@ -1,5 +1,5 @@
 // Generated from src/ui.js by npm run build. Commit this file for direct installation.
-window.__ModuleLoader__.load({id:"dsh-zezhizhan-persistent-mode",factory(require){
+window.__ModuleLoader__.load({id:"dsh-persistent-mode",factory(require){
 // Price order: uncached input, output, cache read, cache write per million tokens.
 const catalog = {}
 const book = (key, label, currency = 'CNY') => (catalog[key] = { label, currency, models: {} })
@@ -269,7 +269,7 @@ const css = `
 @media(prefers-reduced-motion:reduce){.dpm-toggle{transition:none}}
 `
 async function mode(connection, id, action) {
-  const result = await connection.rpc.call('/dsh-zezhizhan-persistent-mode', 'mode', {id,action})
+  const result = await connection.rpc.call('/dsh-persistent-mode', 'mode', {id,action})
   if (!result.ok || typeof result.value?.on !== 'boolean')
     throw Error(result.error?.message || '持续推理暂不可用，请重启 Harness。')
   return result.value

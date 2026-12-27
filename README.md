@@ -8,8 +8,7 @@
 
 ## 桌面端安装与迁移
 
-- 认准 [ZeZhizhan/dsh-persistent-mode](https://github.com/ZeZhizhan/dsh-persistent-mode)，0.2.0 起包名为 **dsh-zezhizhan-persistent-mode**。不要从 npm 安装旧名，那里是其他作者的作品。
-- 从本仓库 0.1.0 升级：先确认来源，停用并移除旧插件，再安装新版。不要同时启用两个持续执行插件。
+- 认准 [ZeZhizhan/dsh-persistent-mode](https://github.com/ZeZhizhan/dsh-persistent-mode)，Release 包沿用 dsh-persistent-mode。请通过本仓库的 Release 更新，不要按原名从 npm 安装（属于其他作者）。npm 独立发行名为 dsh-zezhizhan-persistent-mode，两种渠道不要同时启用。
 - 在 DSH Market 里找到本仓库，核对来源和版本后安装并启用。若市场还未同步，从 [Releases](https://github.com/ZeZhizhan/dsh-persistent-mode/releases) 下载 .tgz，在桌面端「插件 → 添加插件」选择本地包。也可选解压后含 package.json 的源码目录。完全退出并重启桌面应用。
 - 本仓库已包含 client.js，无需本地构建。面向桌面，依赖 DSH 原生 Connection、Goal、Goal Round Driver、LLM 和对话插槽。未在真实桌面安装环境做端到端验证。
 

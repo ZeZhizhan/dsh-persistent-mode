@@ -35,7 +35,7 @@ function fixture(options = {}) {
     on: (k, v) => (hooks[k] = v),
     effect: (fn) => fn(),
     connection:{rpc:{handle(channel, fn){
-      assert.equal(channel,'/dsh-zezhizhan-persistent-mode')
+      assert.equal(channel,'/dsh-persistent-mode')
       handler=fn
     }}},
   })

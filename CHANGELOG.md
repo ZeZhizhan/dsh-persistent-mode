@@ -2,7 +2,7 @@
 
 ## 0.2.0 · 2026-12-27
 
-- 采用独立包名 dsh-zezhizhan-persistent-mode；升级前请移除本仓库 0.1.0。
+- Release 沿用 dsh-persistent-mode；仅 npm 发行使用 dsh-zezhizhan-persistent-mode。
 - 使用 DSH Connection RPC 和 owner 校验，移除手写 HTTP 路由。
 - 新增原生 Goal 调度、独立无工具复核、有限返工、重复检测、用量和成本提示。
 - Release 分发预构建 TGZ，无安装脚本。

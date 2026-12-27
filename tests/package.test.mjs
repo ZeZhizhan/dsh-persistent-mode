@@ -30,10 +30,10 @@ test('浏览器入口加载到模型选择器旁的插槽', () => {
   assert.equal(slot.name, 'conversation.input.right')
   assert.equal(slot.id, 'persistent-mode')
 })
-test('发行包使用独立包名，无构建钩子，运行入口均被打包',()=>{
-  assert.equal(pkg.name,'dsh-zezhizhan-persistent-mode')
+test('发行包沿用原名，无构建钩子，运行入口均被打包',()=>{
+  assert.equal(pkg.name,'dsh-persistent-mode')
   assert.equal(pkg.repository.url,'git+https://github.com/ZeZhizhan/dsh-persistent-mode.git')
-  assert.ok(!pkg.private)
+  assert.ok(pkg.private)
   for(const key of ['prepare','install','postinstall','preinstall','prepack']) assert.equal(pkg.scripts[key],undefined)
   for(const file of ['client.js','index.js','src/policy.js','src/host.js','src/review.js','cordis.patch.yml']) assert.ok(pkg.files.includes(file))
 })

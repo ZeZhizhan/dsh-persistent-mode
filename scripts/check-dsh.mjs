@@ -69,7 +69,7 @@ const finish=async(turn,text)=>{
   emit('agent/status',{agent:a,status:'idle'})
   await new Promise(resolve=>setImmediate(resolve))
 }
-const result=await client.rpc.call('/dsh-zezhizhan-persistent-mode','mode',{id:a.id,action:'on'})
+const result=await client.rpc.call('/dsh-persistent-mode','mode',{id:a.id,action:'on'})
 assert.equal(result.value.on,true)
 const initial=await pre(1,[{source:{kind:'user'},content:[{type:'text',text:'验证测试'}]}])
 assert.equal(initial.messages.length,2)
